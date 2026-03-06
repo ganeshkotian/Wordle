@@ -102,7 +102,7 @@
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            margin-top: 10px;
+            margin-top: 0;
             margin-bottom: 0;
         }
         
@@ -156,7 +156,17 @@
         /* Game Grid */
         #grid-container {
             position: relative;
+            margin-top: 20px;
             margin-bottom: 8px;
+            transition: opacity 0.8s ease-out;
+        }
+        
+        #grid-container.dissolve {
+            opacity: 0;
+        }
+        
+        #grid-container.fadeIn {
+            animation: fadeIn 0.8s ease-out forwards;
         }
         
         #grid {
@@ -287,6 +297,212 @@
         @keyframes answerDissolve {
             from { opacity: 1; }
             to { opacity: 0; }
+        }
+        
+        /* Torch Lit Message - HIDDEN */
+        #torch-lit-message {
+            display: none;
+        }
+        
+        /* Streak Card */
+        #streak-card {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            z-index: 1002;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        
+        #streak-card.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: auto;
+        }
+        
+        #streak-card.dissolve {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.95);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+        
+        .streak-card-inner {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 28px 36px;
+            min-width: 280px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+        
+        .streak-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .streak-icon {
+            font-size: 40px;
+            line-height: 1;
+        }
+        
+        .streak-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+        
+        .streak-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            margin: 16px 0;
+        }
+        
+        .streak-subtitle {
+            font-size: 18px;
+            color: #9ca3af;
+            text-align: center;
+            margin-bottom: 20px;
+            min-height: 50px;
+        }
+        
+        .streak-day-text {
+            display: inline-block;
+            opacity: 0;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        .streak-day-text.animate {
+            animation: fadeInPop 0.5s ease-out forwards;
+        }
+        
+        .streak-action-text {
+            display: inline-block;
+            opacity: 0;
+            color: #ffffff;
+        }
+        
+        .streak-action-text.animate {
+            animation: slideUp 0.5s ease-out forwards;
+        }
+        
+        .streak-number {
+            display: inline-block;
+            color: #22c55e;
+            font-weight: 700;
+        }
+        
+        .streak-number.pulse {
+            animation: numberPulse 0.6s ease-out;
+        }
+        
+        .streak-why-text {
+            display: inline-block;
+            opacity: 0;
+            color: #9ca3af;
+        }
+        
+        .streak-why-text.animate {
+            animation: glowBreath 2s ease-in-out infinite;
+        }
+        
+        @keyframes fadeInPop {
+            0% { opacity: 0; transform: scale(0.8); }
+            70% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes numberPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); color: #4ade80; }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes glowBreath {
+            0%, 100% { opacity: 0.7; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+            50% { opacity: 1; text-shadow: 0 0 10px rgba(255,255,255,0.6); }
+        }
+        
+        .streak-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .streak-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid #6b7280;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .streak-dot.filled {
+            background: #22c55e;
+            border-color: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+        }
+        
+        .streak-reward {
+            font-size: 21px;
+            font-weight: 700;
+            color: #ffe66d;
+            text-align: center;
+            letter-spacing: 1px;
+            opacity: 1;
+            transition: all 0.3s ease-out;
+        }
+        
+        .streak-reward.float-up {
+            animation: xpFloatUp 1s ease-out forwards;
+        }
+        
+        @keyframes xpFloatUp {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-50px); }
+        }
+        
+        #torch-lit-message.show {
+            animation: torchMessageIn 0.5s ease-out forwards;
+        }
+        
+        #torch-lit-message.dissolve {
+            animation: torchMessageOut 0.5s ease-out forwards;
+        }
+        
+        @keyframes torchMessageIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        @keyframes torchMessageOut {
+            from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            to { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+        }
+        
+        /* Torch celebration animation */
+        #torch-container.celebrate {
+            transform: translateX(-50%) scale(1.25) !important;
+            transition: transform 0.8s ease-out;
+            z-index: 1000 !important;
+        }
+        
+        #torch-container.celebrate-out {
+            transform: translateX(-50%) scale(1) !important;
+            transition: transform 0.8s ease-in-out;
         }
         
         #win-xp {
@@ -448,8 +664,7 @@
         #total-xp-display {
             position: fixed;
             top: 12px;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 12px;
             z-index: 999;
             background: rgba(0,0,0,0.7);
             color: #ffe66d;
@@ -458,6 +673,193 @@
             padding: 6px 16px;
             font-size: 14px;
             font-weight: bold;
+        }
+        
+        /* Torch Container - HIDDEN */
+        #torch-container {
+            display: none;
+            /* Restore to 'flex' to enable torch
+            position: fixed;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: transform 0.8s ease-out;
+            */
+        }
+        
+        #torch-day {
+            font-size: 10px;
+            font-weight: bold;
+            color: #ffe66d;
+            margin-right: -4px;
+        }
+        
+        #torch-reset {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 4px;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        
+        #torch-reset:hover {
+            opacity: 1;
+        }
+        
+        #torch-dots {
+            display: flex;
+            gap: 6px;
+            font-size: 10px;
+        }
+        
+        .torch-dot {
+            color: rgba(255,255,255,0.3);
+            transition: color 0.3s ease;
+        }
+        
+        .torch-dot.filled {
+            color: #ffe66d;
+        }
+        
+        #torch-icon {
+            position: relative;
+            width: 21px;
+            height: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: rotate(25deg);
+        }
+        
+        .torch-bowl {
+            width: 14px;
+            height: 8px;
+            background: linear-gradient(135deg, #ffd700 0%, #daa520 50%, #b8860b 100%);
+            border-radius: 2px 2px 0 0;
+            position: relative;
+            z-index: 2;
+            box-shadow: inset 0 2px 3px rgba(255,255,255,0.4), inset 0 -2px 3px rgba(0,0,0,0.2);
+        }
+        
+        .torch-bowl::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 17px;
+            height: 4px;
+            background: linear-gradient(135deg, #ffd700 0%, #daa520 50%, #b8860b 100%);
+            border-radius: 2px 2px 0 0;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);
+        }
+        
+        .torch-handle {
+            width: 8px;
+            height: 18px;
+            background: linear-gradient(90deg, #daa520 0%, #ffd700 30%, #daa520 70%, #b8860b 100%);
+            border-radius: 0 0 3px 3px;
+            position: relative;
+            z-index: 1;
+            clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 15% 100%);
+        }
+        
+        .torch-flame {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-25deg);
+            width: 16px;
+            height: 20px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+        
+        .torch-flame.lit {
+            opacity: 1;
+        }
+        
+        .torch-flame .flame-core {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 11px;
+            height: 15px;
+            background: linear-gradient(to top, #ff6b00 0%, #ffcc00 50%, #fff7e0 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flameDance 0.3s ease-in-out infinite alternate;
+            /* Glow disabled */
+            /* box-shadow: 0 0 6px #ff6b00, 0 0 12px #ff9500, 0 0 18px #ffcc00; */
+        }
+        
+        .torch-flame .flame-outer {
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 18px;
+            background: linear-gradient(to top, #ff4500 0%, #ff8c00 60%, transparent 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flameDance 0.25s ease-in-out infinite alternate-reverse;
+            opacity: 0.6;
+        }
+        
+        .torch-flame .spark {
+            display: none; /* Sparks disabled */
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffee88;
+            border-radius: 50%;
+            animation: sparkRise 0.6s ease-out infinite;
+        }
+        
+        .torch-flame .spark:nth-child(3) {
+            left: 3px;
+            animation-delay: 0.15s;
+        }
+        
+        .torch-flame .spark:nth-child(4) {
+            left: 9px;
+            animation-delay: 0.35s;
+        }
+        
+        @keyframes flameDance {
+            0% {
+                transform: translateX(-50%) scaleX(1) scaleY(1) rotate(-2deg);
+            }
+            100% {
+                transform: translateX(-50%) scaleX(0.85) scaleY(1.1) rotate(2deg);
+            }
+        }
+        
+        @keyframes sparkRise {
+            0% {
+                bottom: 6px;
+                opacity: 1;
+            }
+            100% {
+                bottom: 22px;
+                opacity: 0;
+            }
         }
         
         /* XP Progress Bar */
@@ -673,6 +1075,25 @@
             <div id="win-xp"></div>
         </div>
         
+        <div id="torch-lit-message">🔥 The Torch is Lit! 🔥</div>
+        
+        <div id="streak-card">
+            <div class="streak-card-inner">
+                <div class="streak-top">
+                    <div class="streak-icon">🔥</div>
+                    <div class="streak-title">Daily Streak</div>
+                </div>
+                <div class="streak-divider"></div>
+                <div class="streak-subtitle">Day 1 • Solve 3 puzzles to keep it alive</div>
+                <div class="streak-dots" id="streak-dots">
+                    <div class="streak-dot"></div>
+                    <div class="streak-dot"></div>
+                    <div class="streak-dot"></div>
+                </div>
+                <div class="streak-reward">+<span id="streak-xp">50</span> XP</div>
+            </div>
+        </div>
+        
         <div id="game-over">
             <div id="game-over-text">😔 Better luck next time!</div>
         </div>
@@ -683,6 +1104,22 @@
     <button id="answer-btn" onclick="toggleAnswer()">?</button>
     
     <div id="total-xp-display">⭐ 0 XP</div>
+    
+    <div id="torch-container">
+        <div id="torch-day">Day 1</div>
+        <div id="torch-dots"></div>
+        <div id="torch-icon">
+            <div class="torch-flame">
+                <div class="flame-outer"></div>
+                <div class="flame-core"></div>
+                <div class="spark"></div>
+                <div class="spark"></div>
+            </div>
+            <div class="torch-bowl"></div>
+            <div class="torch-handle"></div>
+        </div>
+        <button id="torch-reset" onclick="resetTorch()">↺</button>
+    </div>
     
     <div id="moon-overlay">
         <div id="moon-emoji">🌙</div>
@@ -1710,6 +2147,418 @@ let totalXP = 0; // Total XP accumulated
 let lastEarnedXP = 0; // XP earned from last puzzle
 let previousXP = 0; // XP before current puzzle (for animation)
 
+// Torch System
+let torchProgress = 0; // Puzzles solved today
+let torchRequired = 3; // Required puzzles (3-5)
+let torchLitTime = null; // Timestamp when torch was lit
+let torchDay = 1; // Current day number
+let torchLastDate = null; // Last date played (to detect new day)
+
+// Streak System
+let streakDay = 1;
+let streakProgress = 0;
+let streakRequired = 3;
+let streakLastDate = null;
+let streakBonusXP = 0;
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TORCH SYSTEM
+// ═══════════════════════════════════════════════════════════════════════════
+
+function initTorch() {
+    // Reset torch once to get fresh random (remove after testing)
+    localStorage.removeItem("torchState");
+    
+    // Get today's date string (YYYY-MM-DD)
+    const today = new Date().toISOString().split('T')[0];
+    
+    // Load saved torch state
+    const saved = localStorage.getItem("torchState");
+    if (saved) {
+        const state = JSON.parse(saved);
+        torchProgress = state.progress || 0;
+        torchRequired = state.required || getRandomTorchRequired();
+        torchLitTime = state.litTime || null;
+        torchDay = state.day || 1;
+        torchLastDate = state.lastDate || null;
+        
+        // Check if it's a new day
+        if (torchLastDate !== today) {
+            // New day - increment day counter and reset progress
+            torchDay = (torchLastDate ? torchDay + 1 : 1);
+            torchProgress = 0;
+            torchRequired = getRandomTorchRequired();
+            torchLitTime = null;
+            torchLastDate = today;
+            saveTorchState();
+        }
+        
+        // Check if 24 hours have passed since torch was lit
+        if (torchLitTime) {
+            const elapsed = Date.now() - torchLitTime;
+            const twentyFourHours = 24 * 60 * 60 * 1000;
+            
+            if (elapsed >= twentyFourHours) {
+                // Reset torch
+                torchProgress = 0;
+                torchRequired = getRandomTorchRequired();
+                torchLitTime = null;
+                saveTorchState();
+            }
+        }
+    } else {
+        // First time - initialize
+        torchRequired = getRandomTorchRequired();
+        torchLastDate = today;
+        saveTorchState();
+    }
+    
+    renderTorch();
+}
+
+function getRandomTorchRequired() {
+    // Weighted random: 3 (40%), 4 (35%), 5 (25%)
+    const rand = Math.random();
+    if (rand < 0.4) return 3;
+    if (rand < 0.75) return 4;
+    return 5;
+}
+
+function saveTorchState() {
+    localStorage.setItem("torchState", JSON.stringify({
+        progress: torchProgress,
+        required: torchRequired,
+        litTime: torchLitTime,
+        day: torchDay,
+        lastDate: torchLastDate
+    }));
+}
+
+function incrementTorchProgress() {
+    // Get today's date
+    const today = new Date().toISOString().split('T')[0];
+    
+    // Check if it's a new day (shouldn't happen often here, but safety check)
+    if (torchLastDate !== today) {
+        torchDay++;
+        torchProgress = 0;
+        torchRequired = getRandomTorchRequired();
+        torchLitTime = null;
+        torchLastDate = today;
+    }
+    
+    // Don't increment if torch is already lit and burning
+    if (torchLitTime) {
+        const elapsed = Date.now() - torchLitTime;
+        const twentyFourHours = 24 * 60 * 60 * 1000;
+        if (elapsed < twentyFourHours) {
+            return false; // Still burning, don't change
+        } else {
+            // Reset and allow increment
+            torchProgress = 0;
+            torchRequired = getRandomTorchRequired();
+            torchLitTime = null;
+        }
+    }
+    
+    torchProgress++;
+    
+    // Check if torch should light up
+    const shouldLight = torchProgress >= torchRequired;
+    
+    // Don't set litTime here - we'll do it after animation
+    saveTorchState();
+    renderTorch();
+    
+    return shouldLight;
+}
+
+function lightTorchWithCelebration() {
+    const torchContainer = document.getElementById("torch-container");
+    const torchLitMsg = document.getElementById("torch-lit-message");
+    const torchFlame = document.querySelector(".torch-flame");
+    
+    // Safety check - elements might not exist
+    if (!torchContainer || !torchLitMsg || !torchFlame) return;
+    
+    // Step 1: Show "The Torch is Lit!" message
+    torchLitMsg.classList.add("show");
+    
+    // Step 2: Dissolve message
+    setTimeout(() => {
+        torchLitMsg.classList.remove("show");
+        torchLitMsg.classList.add("dissolve");
+    }, 1200);
+    
+    // Step 3: After message dissolves, scale torch up and light flame
+    setTimeout(() => {
+        torchLitMsg.classList.remove("dissolve");
+        torchContainer.classList.add("celebrate");
+        torchFlame.classList.add("lit");
+        torchLitTime = Date.now();
+        saveTorchState();
+    }, 1700);
+    
+    // Step 4: Scale torch back to normal
+    setTimeout(() => {
+        torchContainer.classList.remove("celebrate");
+        torchContainer.classList.add("celebrate-out");
+    }, 2500);
+    
+    // Step 5: Clean up classes
+    setTimeout(() => {
+        torchContainer.classList.remove("celebrate-out");
+    }, 3300);
+}
+
+function renderTorch() {
+    const dayDisplay = document.getElementById("torch-day");
+    const dotsContainer = document.getElementById("torch-dots");
+    const torchFlame = document.querySelector(".torch-flame");
+    
+    // Safety check - torch might be hidden
+    if (!dayDisplay || !dotsContainer || !torchFlame) return;
+    
+    // Check if torch is lit (within 24 hours)
+    let isLit = false;
+    if (torchLitTime) {
+        const elapsed = Date.now() - torchLitTime;
+        const twentyFourHours = 24 * 60 * 60 * 1000;
+        isLit = elapsed < twentyFourHours;
+        
+        if (!isLit) {
+            // Reset if 24 hours passed
+            torchProgress = 0;
+            torchRequired = getRandomTorchRequired();
+            torchLitTime = null;
+            saveTorchState();
+        }
+    }
+    
+    // Render day number
+    dayDisplay.textContent = "Day " + torchDay;
+    
+    // Render dots
+    let dotsHTML = "";
+    for (let i = 0; i < torchRequired; i++) {
+        const filled = i < torchProgress ? "filled" : "";
+        dotsHTML += `<span class="torch-dot ${filled}">●</span>`;
+    }
+    dotsContainer.innerHTML = dotsHTML;
+    
+    // Render torch flame
+    if (isLit) {
+        torchFlame.classList.add("lit");
+    } else {
+        torchFlame.classList.remove("lit");
+    }
+}
+
+function resetTorch() {
+    localStorage.removeItem("torchState");
+    torchProgress = 0;
+    torchRequired = getRandomTorchRequired();
+    torchLitTime = null;
+    torchDay = 1;
+    torchLastDate = new Date().toISOString().split('T')[0];
+    saveTorchState();
+    renderTorch();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// STREAK SYSTEM
+// ═══════════════════════════════════════════════════════════════════════════
+
+function initStreak() {
+    // Reset streak for testing
+    localStorage.removeItem("streakState");
+    
+    const today = new Date().toISOString().split('T')[0];
+    const saved = localStorage.getItem("streakState");
+    
+    if (saved) {
+        const state = JSON.parse(saved);
+        streakDay = state.day || 1;
+        streakProgress = state.progress || 0;
+        streakRequired = state.required || getRandomStreakRequired();
+        streakLastDate = state.lastDate || null;
+        
+        // Check if it's a new day
+        if (streakLastDate !== today) {
+            // Check if streak was completed yesterday
+            if (streakProgress >= streakRequired) {
+                // Streak continues! New day
+                streakDay++;
+            } else {
+                // Streak broken, reset
+                streakDay = 1;
+            }
+            streakProgress = 0;
+            streakRequired = getRandomStreakRequired();
+            streakLastDate = today;
+            saveStreakState();
+        }
+    } else {
+        // First time
+        streakRequired = getRandomStreakRequired();
+        streakLastDate = today;
+        saveStreakState();
+    }
+}
+
+function getRandomStreakRequired() {
+    // Random 3-5 puzzles
+    return Math.floor(Math.random() * 3) + 3;
+}
+
+function getRandomStreakBonus() {
+    // Random 30-100 XP
+    return Math.floor(Math.random() * 71) + 30;
+}
+
+function saveStreakState() {
+    localStorage.setItem("streakState", JSON.stringify({
+        day: streakDay,
+        progress: streakProgress,
+        required: streakRequired,
+        lastDate: streakLastDate
+    }));
+}
+
+function incrementStreakProgress() {
+    const today = new Date().toISOString().split('T')[0];
+    
+    if (streakLastDate !== today) {
+        if (streakProgress >= streakRequired) {
+            streakDay++;
+        } else {
+            streakDay = 1;
+        }
+        streakProgress = 0;
+        streakRequired = getRandomStreakRequired();
+        streakLastDate = today;
+    }
+    
+    streakProgress++;
+    streakBonusXP = getRandomStreakBonus();
+    
+    // Check if day's streak is completed
+    const dayCompleted = streakProgress >= streakRequired;
+    
+    // XP will be added after animation in showStreakCard
+    
+    if (dayCompleted) {
+        // Schedule day advancement after streak card dissolves
+        setTimeout(() => {
+            streakDay++;
+            streakProgress = 0;
+            streakRequired = getRandomStreakRequired();
+            saveStreakState();
+        }, 3500); // After streak card dissolves (3s + 0.5s)
+    }
+    
+    saveStreakState();
+}
+
+function showStreakCard() {
+    const card = document.getElementById("streak-card");
+    const xpEl = document.getElementById("streak-xp");
+    const dotsContainer = document.getElementById("streak-dots");
+    const subtitleEl = document.querySelector(".streak-subtitle");
+    const rewardEl = document.querySelector(".streak-reward");
+    
+    // Check if day completed
+    const dayCompleted = streakProgress >= streakRequired;
+    
+    // Update XP value
+    if (xpEl) xpEl.textContent = streakBonusXP;
+    
+    // Reset reward animation
+    if (rewardEl) {
+        rewardEl.classList.remove("float-up");
+    }
+    
+    // Build animated subtitle HTML
+    if (subtitleEl) {
+        if (dayCompleted) {
+            subtitleEl.innerHTML = `<span class="streak-day-text">Day ${streakDay} Complete!</span> <span class="streak-why-text">🎉</span>`;
+        } else {
+            const remaining = streakRequired - streakProgress;
+            subtitleEl.innerHTML = `<span class="streak-day-text">Day ${streakDay}</span> <span class="streak-action-text">• Solve <span class="streak-number">${remaining}</span> more</span> <span class="streak-why-text">to keep it alive</span>`;
+        }
+    }
+    
+    // Update dots
+    if (dotsContainer) {
+        let dotsHTML = "";
+        for (let i = 0; i < streakRequired; i++) {
+            const filled = i < streakProgress ? "filled" : "";
+            dotsHTML += `<div class="streak-dot ${filled}"></div>`;
+        }
+        dotsContainer.innerHTML = dotsHTML;
+    }
+    
+    // Show card
+    card.classList.add("show");
+    
+    // Animate subtitle sequence
+    setTimeout(() => {
+        // Step 1: Day text fades in with pop
+        const dayText = document.querySelector(".streak-day-text");
+        if (dayText) dayText.classList.add("animate");
+    }, 300);
+    
+    setTimeout(() => {
+        // Step 2: Action text slides up
+        const actionText = document.querySelector(".streak-action-text");
+        if (actionText) actionText.classList.add("animate");
+        
+        // Pulse the number
+        setTimeout(() => {
+            const numberEl = document.querySelector(".streak-number");
+            if (numberEl) numberEl.classList.add("pulse");
+        }, 200);
+    }, 800);
+    
+    setTimeout(() => {
+        // Step 3: Why text glows
+        const whyText = document.querySelector(".streak-why-text");
+        if (whyText) whyText.classList.add("animate");
+    }, 1300);
+    
+    // XP floats up ONLY when day is completed
+    if (dayCompleted && rewardEl) {
+        setTimeout(() => {
+            rewardEl.classList.add("float-up");
+        }, 1600);
+        
+        // Update XP counter after animation ends (1600ms + 1000ms animation)
+        setTimeout(() => {
+            totalXP += streakBonusXP;
+            updateTotalXPDisplay();
+        }, 2600);
+    }
+    
+    // Auto-hide after 3 seconds
+    setTimeout(() => {
+        card.classList.remove("show");
+        card.classList.add("dissolve");
+        
+        setTimeout(() => {
+            card.classList.remove("dissolve");
+        }, 400);
+    }, 3000);
+}
+
+function resetStreak() {
+    localStorage.removeItem("streakState");
+    streakDay = 1;
+    streakProgress = 0;
+    streakRequired = getRandomStreakRequired();
+    streakLastDate = new Date().toISOString().split('T')[0];
+    saveStreakState();
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 // XP LEVEL SYSTEM
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1767,7 +2616,7 @@ function getRankInfo(xp) {
     };
 }
 
-function showProgressBar() {
+function showProgressBar(shouldLightTorch = false) {
     const prevInfo = getRankInfo(previousXP);
     const newInfo = getRankInfo(totalXP);
     
@@ -1868,23 +2717,74 @@ function showProgressBar() {
         // Play confetti (1.5s visible + 0.8s fade)
         launchConfetti();
         
+        // Dissolve the grid when confetti starts
+        document.getElementById("grid-container").classList.add("dissolve");
+        
         setTimeout(() => {
             progressBar.classList.remove("show");
             progressBar.classList.remove("dissolve");
             
-            // Load new puzzle (but keep hint hidden)
+            // Load new puzzle (but keep hint and grid hidden)
             loadNewPuzzleKeepProgress();
             
-            // Wait for confetti to finish (2.3 seconds), then fade in hint
-            setTimeout(() => {
-                hintCard.classList.remove("hidden");
-                hintCard.classList.remove("dissolve");
-                hintCard.classList.add("fadeIn");
-                
+            // If torch should light, show celebration after confetti
+            if (shouldLightTorch) {
+                // At 90% of confetti, start torch celebration
                 setTimeout(() => {
-                    hintCard.classList.remove("fadeIn");
-                }, 800);
-            }, 2300);
+                    lightTorchWithCelebration();
+                    
+                    // Fade in hint and grid after torch celebration (3.3s)
+                    setTimeout(() => {
+                        // Fade in hint
+                        hintCard.classList.remove("hidden");
+                        hintCard.classList.remove("dissolve");
+                        hintCard.classList.add("fadeIn");
+                        
+                        // Fade in grid
+                        const gridContainer = document.getElementById("grid-container");
+                        gridContainer.classList.remove("dissolve");
+                        gridContainer.classList.add("fadeIn");
+                        
+                        // Show keyboard again (for mobile)
+                        const keyboard = document.getElementById("keyboard");
+                        if (keyboard) keyboard.style.display = "";
+                        
+                        setTimeout(() => {
+                            hintCard.classList.remove("fadeIn");
+                            gridContainer.classList.remove("fadeIn");
+                        }, 800);
+                    }, 3400);
+                }, 1800);
+            } else {
+                // Normal flow - At 90% of confetti, show streak card
+                setTimeout(() => {
+                    // Increment streak and show streak card
+                    incrementStreakProgress();
+                    showStreakCard();
+                    
+                    // Fade in hint and grid after streak card (3s + 0.5s dissolve)
+                    setTimeout(() => {
+                        // Fade in hint
+                        hintCard.classList.remove("hidden");
+                        hintCard.classList.remove("dissolve");
+                        hintCard.classList.add("fadeIn");
+                        
+                        // Fade in grid
+                        const gridContainer = document.getElementById("grid-container");
+                        gridContainer.classList.remove("dissolve");
+                        gridContainer.classList.add("fadeIn");
+                        
+                        // Show keyboard again (for mobile)
+                        const keyboard = document.getElementById("keyboard");
+                        if (keyboard) keyboard.style.display = "";
+                        
+                        setTimeout(() => {
+                            hintCard.classList.remove("fadeIn");
+                            gridContainer.classList.remove("fadeIn");
+                        }, 800);
+                    }, 3500);
+                }, 2000);
+            }
         }, 400);
     }, animationDuration + 1200);
 }
@@ -2026,6 +2926,8 @@ function loadNewPuzzle() {
     document.getElementById("win-answer").classList.remove("dissolve");
     document.getElementById("win-xp").textContent = "";
     document.getElementById("win-xp").classList.remove("animate");
+    document.getElementById("grid-container").classList.remove("dissolve");
+    document.getElementById("grid-container").classList.remove("fadeIn");
     document.getElementById("hint-card").classList.remove("hidden");
     document.getElementById("hint-card").classList.remove("dissolve");
     document.getElementById("hint-card").classList.remove("fadeIn");
@@ -2078,6 +2980,17 @@ function submitGuess() {
         lastEarnedXP = calculateXP(wordLength, difficulty, attemptNumber, hintUsed);
         totalXP += lastEarnedXP;
         
+        // Increment torch progress - DISABLED
+        // const shouldLightTorch = incrementTorchProgress();
+        const shouldLightTorch = false;
+        
+        // Hide keyboard before confetti
+        const keyboard = document.getElementById("keyboard");
+        if (keyboard) keyboard.style.display = "none";
+        
+        // Blur any focused input to dismiss mobile keyboard
+        if (document.activeElement) document.activeElement.blur();
+        
         // Confetti plays after progress bar update
         
         // Dissolve hint text immediately
@@ -2089,7 +3002,7 @@ function submitGuess() {
             document.getElementById("hint-card").classList.remove("dissolve");
         }, 400);
         
-        // Show victory message after confetti starts
+        // Show victory message after hint dissolves
         setTimeout(() => {
             document.getElementById("win-message").textContent = WIN_MESSAGES[Math.floor(Math.random() * WIN_MESSAGES.length)];
             document.getElementById("win-popup").classList.add("show");
@@ -2115,7 +3028,7 @@ function submitGuess() {
             
             // Show progress bar immediately after XP animation (1s)
             setTimeout(() => {
-                showProgressBar();
+                showProgressBar(shouldLightTorch);
             }, 1000);
         }, 1900);
         
@@ -2243,13 +3156,16 @@ function updateHint() {
 }
 
 function updateTotalXPDisplay() {
-    document.getElementById("total-xp-display").textContent = "⭐ " + totalXP + " XP";
+    const el = document.getElementById("total-xp-display");
+    if (el) el.textContent = "⭐ " + totalXP + " XP";
 }
 
 function updateProgress() {
     const progress = Math.min(score.wins / WINS_TO_MOON, 1);
-    document.getElementById("progress-wins").textContent = `${score.wins}/${WINS_TO_MOON} wins`;
-    document.getElementById("progress-fill").style.width = (progress * 100) + "%";
+    const winsEl = document.getElementById("progress-wins");
+    const fillEl = document.getElementById("progress-fill");
+    if (winsEl) winsEl.textContent = `${score.wins}/${WINS_TO_MOON} wins`;
+    if (fillEl) fillEl.style.width = (progress * 100) + "%";
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -2489,6 +3405,8 @@ function animate() {
 
 document.addEventListener("DOMContentLoaded", () => {
     initSpaceScene();
+    // initTorch(); // DISABLED
+    initStreak();
     loadNewPuzzle();
     
     // Keyboard events
